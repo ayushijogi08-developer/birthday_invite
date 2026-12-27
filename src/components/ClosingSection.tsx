@@ -1,6 +1,7 @@
 import React from 'react';
-import { MapPin } from 'lucide-react';
+import { MapPin, Share2 } from 'lucide-react';
 import type { InviteConfig } from '../config/invite.config';
+import { buildWhatsAppShareUrl } from '../utils/inviteHelpers';
 import { ParallaxBg } from './ParallaxBg';
 import { Reveal } from './Reveal';
 import { GoldText } from './GoldText';
@@ -45,6 +46,15 @@ export const ClosingSection: React.FC<ClosingSectionProps> = ({ config }) => {
           >
             <MapPin className="h-3.5 w-3.5" />
             Open in Maps
+          </a>
+          <a
+            href={buildWhatsAppShareUrl(config)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="label-marcellus flex w-full max-w-[260px] items-center justify-center gap-2 rounded-full border border-champagne/60 px-5 py-2.5 text-[10px] text-champagne transition hover:bg-champagne hover:text-navy"
+          >
+            <Share2 className="h-3.5 w-3.5" />
+            Share on WhatsApp
           </a>
         </div>
 

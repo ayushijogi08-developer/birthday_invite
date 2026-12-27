@@ -60,6 +60,22 @@ export function buildWhatsAppRsvpUrl(params: {
   return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(lines.join('\n'))}`;
 }
 
+export function buildWhatsAppShareUrl(
+  config: InviteConfig,
+  inviteUrl?: string
+): string {
+  const url =
+    inviteUrl ?? (typeof window !== 'undefined' ? window.location.href : '');
+  const lines = [
+    `✨ *You're Invited to ${config.celebrant}'s ${config.editionLabel}!* ✨`,
+    `📅 ${formatDisplayDate(config.date)} • ${config.timeLabel}`,
+    `📍 ${config.venueFull}`,
+    url ? `\nView invitation: ${url}` : '',
+  ].filter(Boolean);
+
+  return `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`;
+}
+
 export function downloadCalendarIcs(config: InviteConfig): void {
   const compactDate = config.date.replace(/-/g, '');
   const icsContent = [
