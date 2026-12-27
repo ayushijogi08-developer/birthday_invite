@@ -68,12 +68,11 @@ export function buildWhatsAppShareUrl(
     inviteUrl ?? (typeof window !== 'undefined' ? window.location.href : '');
   const lines = [
     `✨ *You're Invited to ${config.celebrant}'s ${config.editionLabel}!* ✨`,
-    `📅 ${formatDisplayDate(config.date)} • ${config.timeLabel}`,
-    `📍 ${config.venueFull}`,
-    url ? `\nView invitation: ${url}` : '',
+    `Tap the link below to unwrap your invitation and reveal the celebration details:`,
+    url || '',
   ].filter(Boolean);
 
-  return `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`;
+  return `https://wa.me/?text=${encodeURIComponent(lines.join('\n\n'))}`;
 }
 
 export function downloadCalendarIcs(config: InviteConfig): void {
